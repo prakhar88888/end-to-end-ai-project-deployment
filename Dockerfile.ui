@@ -1,0 +1,20 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app/ui.py ./app/ui.py
+
+RUN useradd --create-home appuser && chown -R appuser:appuser /app
+USER appuser
+
+EXPOSE 8501
+
+# API_URL must point to the running backend, for example http://localhost:8000 or
+# https://your-api-service.onrender.com
+CMD ["sh", "-c", "streamlit run app/ui.py --server.address 0.0.0.0 --server.headless true --server.port ${PORT:-8501}"]

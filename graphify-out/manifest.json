@@ -1,0 +1,110 @@
+{
+  ".github/workflows/ci.yml": {
+    "mtime": 1797869922.3696525,
+    "seen": 1797872644.4893818,
+    "ast_hash": "050b2a5785d18e6379ebfae8cbafacb6",
+    "semantic_hash": ""
+  },
+  "app/__init__.py": {
+    "mtime": 1797869607.6953776,
+    "seen": 1797872644.4893818,
+    "ast_hash": "2c2f47eb6c4676ba01edc3e215c74130",
+    "semantic_hash": ""
+  },
+  "app/inference.py": {
+    "mtime": 1797870779.7236705,
+    "seen": 1797872644.4893818,
+    "ast_hash": "bb71fef9c2355c811249361bfeaa03b3",
+    "semantic_hash": ""
+  },
+  "app/main.py": {
+    "mtime": 1797870781.2257113,
+    "seen": 1797872644.4893818,
+    "ast_hash": "9bb26efdaae93e01de1c68da23a59cb7",
+    "semantic_hash": ""
+  },
+  "app/schemas.py": {
+    "mtime": 1797869920.0723703,
+    "seen": 1797872644.4893818,
+    "ast_hash": "38d526f91b23e4e719e7d516a07b8c97",
+    "semantic_hash": ""
+  },
+  "app/ui.py": {
+    "mtime": 1797869611.743777,
+    "seen": 1797872644.4893818,
+    "ast_hash": "3f70d0e4e9b49f167c6be2401b42dd59",
+    "semantic_hash": ""
+  },
+  "model/metadata.json": {
+    "mtime": 1797870789.333218,
+    "seen": 1797872644.4893818,
+    "ast_hash": "78ff8a8fa4ce786e90cc03574a4c1810",
+    "semantic_hash": ""
+  },
+  "model/metrics.json": {
+    "mtime": 1797870789.3342142,
+    "seen": 1797872644.4893818,
+    "ast_hash": "3d8428c22bdb7f84385b87e39a53c72c",
+    "semantic_hash": ""
+  },
+  "scripts/baseline.py": {
+    "mtime": 1797869690.462874,
+    "seen": 1797872644.4893818,
+    "ast_hash": "cfdb889eb10c24d3232f54a851aebced",
+    "semantic_hash": ""
+  },
+  "scripts/build_submission.py": {
+    "mtime": 1797871077.0779886,
+    "seen": 1797872644.4893818,
+    "ast_hash": "b0fd710a5cbc74e2ef2dd654ac6bb503",
+    "semantic_hash": ""
+  },
+  "scripts/train_model.py": {
+    "mtime": 1797870779.1177635,
+    "seen": 1797872644.4893818,
+    "ast_hash": "21237565e0974dd936f45af0e436cba7",
+    "semantic_hash": ""
+  },
+  "tests/test_api.py": {
+    "mtime": 1797869691.2415216,
+    "seen": 1797872644.4893818,
+    "ast_hash": "316937acbeea6eefd2ade51ab41c7690",
+    "semantic_hash": ""
+  },
+  "DATA_DICTIONARY.md": {
+    "mtime": 1795175386.0,
+    "seen": 1797872644.4893818,
+    "ast_hash": "78132c66eec3f8bc64e397673afad360",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1797871135.6085615,
+    "seen": 1797872644.4893818,
+    "ast_hash": "3856b03ba5ae55ea6e4480b3ed192cbf",
+    "semantic_hash": ""
+  },
+  "requirements-api.txt": {
+    "mtime": 1797870780.3412547,
+    "seen": 1797872644.4893818,
+    "ast_hash": "0a71107d4df88c9917df549dc6adf3fc",
+    "semantic_hash": ""
+  },
+  "requirements-dev.txt": {
+    "mtime": 1797869919.5063121,
+    "seen": 1797872644.4893818,
+    "ast_hash": "646414eea342165831ac65395468e7e2",
+    "semantic_hash": ""
+  },
+  "requirements-submission.txt": {
+    "mtime": 1797871136.228624,
+    "seen": 1797872644.4893818,
+    "ast_hash": "cf0b402690a5fdec887f18db4a0f1fa7",
+    "semantic_hash": ""
+  },
+  "requirements.txt": {
+    "mtime": 1797869918.251915,
+    "seen": 1797872644.4893818,
+    "ast_hash": "0829c1da83db264294b1e64d6ca35dc7",
+    "semantic_hash": ""
+  }
+}

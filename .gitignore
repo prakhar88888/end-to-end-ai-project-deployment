@@ -1,0 +1,18 @@
+# Local Python environments
+.venv/
+.python/
+.uv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets and local files
+.env
+.env.*
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
