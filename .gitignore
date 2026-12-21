@@ -11,6 +11,9 @@ __pycache__/
 .env.*
 *.log
 
+# Generated analysis output
+graphify-out/
+
 # OS and editor files
 .DS_Store
 Thumbs.db
