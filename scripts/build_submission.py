@@ -151,7 +151,10 @@ def build_pdf(path: Path, details: dict, metrics: dict, example: dict) -> None:
         pdf.ln(3.5)
         pdf.set_line_width(0.2)
 
-    def para(text: str, size: float = 10.5, color=BODY) -> None:
+    def para(text: str, size: float = 10.5, color=BODY, keep_with_next: bool = False) -> None:
+        bottom = pdf.h - pdf.b_margin
+        if keep_with_next and pdf.get_y() > bottom - 42:
+            pdf.add_page()
         pdf.set_font("Helvetica", "", size)
         pdf.set_text_color(*color)
         pdf.multi_cell(0, 5.6, clean(text), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
@@ -169,6 +172,9 @@ def build_pdf(path: Path, details: dict, metrics: dict, example: dict) -> None:
         pdf.ln(1.5)
 
     def code_block(lines: list[str]) -> None:
+        bottom = pdf.h - pdf.b_margin
+        if pdf.get_y() + len(lines) * 4.8 + 4 > bottom:
+            pdf.add_page()
         pdf.set_font("Courier", "", 8.5)
         pdf.set_fill_color(*LIGHT)
         pdf.set_text_color(*DARK)
@@ -180,6 +186,9 @@ def build_pdf(path: Path, details: dict, metrics: dict, example: dict) -> None:
     def table(rows: list[list[str]], widths: tuple[float, ...] | None = None) -> None:
         pdf.ln(1)
         pdf.set_font("Helvetica", "", 9)
+        # Reset the fill color: otherwise body cells inherit the teal fill
+        # left over from the cover page and become hard to read.
+        pdf.set_fill_color(255, 255, 255)
         style = FontFace(emphasis="BOLD", color=(255, 255, 255), fill_color=NAVY)
         with pdf.table(
             col_widths=widths,
@@ -210,11 +219,11 @@ def build_pdf(path: Path, details: dict, metrics: dict, example: dict) -> None:
     pdf.set_xy(20, 80)
     pdf.set_text_color(255, 255, 255)
     pdf.set_font("Helvetica", "B", 30)
-    pdf.multi_cell(170, 13, clean("End-to-End AI Project Deployment"))
+    pdf.multi_cell(170, 13, clean("End-to-End AI Project Deployment"), align="L")
     pdf.set_xy(20, 124)
     pdf.set_font("Helvetica", "", 15)
     pdf.set_text_color(203, 213, 225)
-    pdf.multi_cell(170, 8, clean("Churn Prediction: from a trained model to a live\nAPI, web dashboard, and Docker deployment"))
+    pdf.multi_cell(170, 8, clean("Churn Prediction: from a trained model to a live\nAPI, web dashboard, and Docker deployment"), align="L")
     pdf.set_xy(20, 175)
     pdf.set_draw_color(*TEAL)
     pdf.set_line_width(0.8)
@@ -326,7 +335,7 @@ def build_pdf(path: Path, details: dict, metrics: dict, example: dict) -> None:
         "show that the pipeline works. They are not evidence of real customer churn performance.",
         size=10, color=MUTED,
     )
-    para("Example prediction for tenure_months = 12 and monthly_charges_usd = 70:", size=10.5)
+    para("Example prediction for tenure_months = 12 and monthly_charges_usd = 70:", size=10.5, keep_with_next=True)
     code_block(json.dumps(example, indent=2).splitlines())
 
     heading("4. Backend API")
@@ -345,23 +354,24 @@ def build_pdf(path: Path, details: dict, metrics: dict, example: dict) -> None:
         ],
         widths=(20, 28, 58, 66),
     )
-    para("Request body:", size=10.5)
+    para("Request body:", size=10.5, keep_with_next=True)
     code_block([
         "POST /predict",
         "Content-Type: application/json",
         "",
         '{"tenure_months": 12, "monthly_charges_usd": 70}',
     ])
-    para("Valid response:", size=10.5)
+    para("Valid response:", size=10.5, keep_with_next=True)
     code_block(json.dumps(example, indent=2).splitlines())
-    para("Invalid input example (HTTP 422):", size=10.5)
+    para("Invalid input example (HTTP 422):", size=10.5, keep_with_next=True)
     code_block([
         '{"tenure_months": -5, "monthly_charges_usd": 70}',
         "",
         "422 Unprocessable Entity",
-        '{"detail":[{"loc":["body","tenure_months"],"msg":"Input should be greater than or equal to 0", ...}]}',
+        '{"detail":[{"loc":["body","tenure_months"],',
+        '  "msg":"Input should be greater than or equal to 0", ...}]}',
     ])
-    para("Run locally:", size=10.5)
+    para("Run locally:", size=10.5, keep_with_next=True)
     code_block([
         "source .venv/Scripts/activate",
         "uvicorn app.main:app --host 127.0.0.1 --port 8000",
@@ -598,6 +608,7 @@ def build_pptx(path: Path, details: dict, metrics: dict, example: dict) -> None:
         for i, line in enumerate(lines):
             p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
             p.text = line if line else " "
+            p.alignment = PP_ALIGN.LEFT
             p.font.size = Pt(size)
             p.font.name = "Consolas"
             p.font.color.rgb = CODE_FG
@@ -817,7 +828,7 @@ def build_pptx(path: Path, details: dict, metrics: dict, example: dict) -> None:
     # --------------------------------------------------- 9. testing/CI slide
     slide = new_slide("Testing and CI/CD")
     add_card(slide, 0.65, 1.45, 5.85, 3.2, "Automated API Tests: 20 passed",
-             "GET / and GET /health\n\nPOST /predict with valid + boundary values\n\nMissing / extra fields, strings, booleans\n\nNegative, over-limit, Infinity -> HTTP 422\n\nRisk ordering check (high > low)\n\nRun: python -m pytest -q",
+             "GET / and GET /health\n\nPOST /predict with valid + boundary values\n\nMissing / extra fields, strings, booleans\n\nNegative, over-limit, Infinity -> HTTP 422\n\nRisk order check + run: python -m pytest -q",
              fill=LIGHT_C, border=LINE_C, body_size=13)
     add_card(slide, 0.65, 4.9, 5.85, 1.8, "Offline Checks",
              "python scripts/baseline.py\nLoads saved artifacts, predicts on example_requests.csv,\nand confirms invalid inputs raise errors. No server needed.",
