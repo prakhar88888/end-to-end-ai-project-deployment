@@ -70,4 +70,7 @@ if submitted:
             st.error(f"API error (HTTP {response.status_code}). Try again later.")
 
 st.divider()
-st.caption(f"API endpoint: {api_endpoint()}")
+endpoint = api_endpoint()
+docs_url = endpoint.removesuffix("/predict") + "/docs"
+st.caption(f"API endpoint (POST only): `{endpoint}`")
+st.caption(f"Test the API in the [interactive docs]({docs_url}).")
