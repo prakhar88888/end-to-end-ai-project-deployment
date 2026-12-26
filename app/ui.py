@@ -37,11 +37,12 @@ with st.form("predict-form"):
 if submitted:
     payload = {"tenure_months": int(tenure), "monthly_charges_usd": float(charges)}
     try:
-        response = requests.post(api_endpoint(), json=payload, timeout=15)
+        with st.spinner("Calling the prediction API. Free hosting can take up to a minute to wake up..."):
+            response = requests.post(api_endpoint(), json=payload, timeout=90)
     except requests.RequestException:
         st.error(
-            "Cannot reach the prediction API. Check the API_URL setting and that "
-            "the backend server is running."
+            "Cannot reach the prediction API. Free hosting can take up to a minute "
+            "to wake up: wait and try again. If it still fails, check the API_URL setting."
         )
     else:
         if response.status_code == 200:
