@@ -946,6 +946,12 @@ The Persevex portal asks for:
 "Put all your PPT, PDF, Source Code, Live LINK of the working project in a
 single folder and compress it and upload the ZIP file here."
 
+Done before this package:
+[OK] Source code pushed to GitHub.
+[OK] API and UI deployed on Render (Docker).
+[OK] Live UI URL and live API URL tested with valid and invalid input.
+[OK] Live UI URL, API URL and GitHub URL saved in submission_details.json.
+
 This package already has:
 [OK] PDF report ................. 01_Project_Report.pdf
 [OK] PPT presentation ........... 02_Project_Presentation.pptx
@@ -954,26 +960,22 @@ This package already has:
 
 YOU MUST DO THESE BEFORE UPLOADING
 ------------------------------------------------------------
-[ ] 1. Push Source_Code/ to GitHub (create a new repository first).
-[ ] 2. Deploy the API and UI to Render (or another Docker host).
-       See Source_Code/README.md, section "Deploy to Render".
-[ ] 3. Open the live UI URL and the API URL; check valid and invalid input.
-[ ] 4. Record the demo video (see 02_Project_Presentation.pptx, Demo Video Plan).
-[ ] 5. Upload the demo video to Google Drive / YouTube / OneDrive and copy its
+[ ] 1. Record the demo video (see 02_Project_Presentation.pptx, Demo Video Plan).
+[ ] 2. Upload the demo video to Google Drive / YouTube / OneDrive and copy its
        share link (set sharing so the instructor can view it).
-[ ] 6. Open submission_details.json in the main project folder and fill in:
+[ ] 3. Open submission_details.json in the main project folder and fill in:
        - student_name (check spelling)
        - live_app_url       (your public UI URL)
        - api_base_url       (your public API URL, no /predict at the end)
        - github_url         (your GitHub repository URL)
        - demo_video_url     (your video link)
-[ ] 7. Run this command from the project folder:
+[ ] 4. Run this command from the project folder:
            .venv\\Scripts\\python.exe scripts\\build_submission.py
        This rebuilds the PDF, PPT, links file and ZIP with your real links.
-[ ] 8. Confirm the output ZIP is named "Major_Project_Submission.zip".
+[ ] 5. Confirm the output ZIP is named "Major_Project_Submission.zip".
        (If any link is still empty, the ZIP is named DRAFT and must NOT be
        uploaded.)
-[ ] 9. Upload "Major_Project_Submission.zip" to the Major Project field.
+[ ] 6. Upload "Major_Project_Submission.zip" to the Major Project field.
        Max size 1 GB. This ZIP is much smaller.
 
 LOCAL RUN COMMANDS (after extracting Source_Code on a PC with Python 3.12)

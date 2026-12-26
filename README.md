@@ -204,17 +204,17 @@ GitHub Actions for every push and pull request. Keep the `main` branch name or
 update the workflow. Automatic deployment on push comes from the Render GitHub
 connection.
 
-## Deliverables and what remains for you
+## Deliverables and current status
 
 | Deliverable | Status |
 |---|---|
-| GitHub repo with `/model`, `/app/main.py`, `Dockerfile`, `requirements.txt`, `README.md` | Done locally; **you must create the GitHub repo and push** |
-| API `/health` and `/predict` tested with Postman/cURL | Local test done; include Postman in the demo video |
-| Streamlit dashboard connected to the API with error states | Done locally; verify after deployment |
-| Docker build and container test | Dockerfile written; **you must run Docker locally** (Docker is not installed on this PC) |
-| Live public URL | **You must deploy** on Render/Railway/AWS/GCP |
-| Demo video | **You must record** Postman API test + UI use in a browser |
-| Submission | Submit repo URL, live URL, and video link as instructed |
+| GitHub repo with `/model`, `/app/main.py`, `Dockerfile`, `requirements.txt`, `README.md` | Done. Public repo: https://github.com/prakhar88888/end-to-end-ai-project-deployment |
+| API `/health` and `/predict` tested with Postman/cURL | Done. Live API tested: valid input returns 200, invalid input returns 422. Include Postman in the demo video. |
+| Streamlit dashboard connected to the API with error states | Done and deployed. Live UI: https://churn-ui-2uxi.onrender.com (12 and 70 gives 27.2%, Low risk). |
+| Live public URL | Done on Render: API https://churn-api-rkpv.onrender.com and UI https://churn-ui-2uxi.onrender.com |
+| Docker build and container test | Images build and run on Render. A local `docker build` was not run because Docker is not installed on this PC. |
+| Demo video | **Still to do.** Record the Postman API test and the UI use in a browser. |
+| Submission | **Still to do.** Fill `demo_video_url` in `../submission_details.json`, rebuild the ZIP, and upload it to the portal. |
 
 ## Submission package (Persevex portal)
 
