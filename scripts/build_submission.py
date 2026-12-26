@@ -416,7 +416,7 @@ def build_pdf(path: Path, details: dict, metrics: dict, example: dict) -> None:
 
     heading("8. Deployment")
     para(
-        "Recommended platform: Render (free plan, Docker runtime). Deployment steps:"
+        "The project is deployed on Render (free plan, Docker runtime). Deployment steps:"
     )
     bullets([
         "Push the project to a new GitHub repository.",
@@ -789,10 +789,10 @@ def build_pptx(path: Path, details: dict, metrics: dict, example: dict) -> None:
     # ----------------------------------------------------------- 7. UI slide
     slide = new_slide("Frontend Dashboard - Streamlit")
     add_card(slide, 0.65, 1.45, 5.9, 4.95, "What the User Sees",
-             "Title and short model disclaimer\n\nTwo number inputs with limits\n\nPredict button\n\nChurn probability card + progress bar\n\nRisk label and clear message\n\nRaw API response in an expander",
+             "Title and short model disclaimer\n\nTwo number inputs (API checks limits)\n\nPredict button\n\nChurn probability card + progress bar\n\nRisk label and clear message\n\nRaw API response in an expander",
              fill=LIGHT_C, border=LINE_C, body_size=14.5)
     add_card(slide, 6.8, 1.45, 5.85, 4.95, "Error Handling",
-             "API unreachable -> friendly error message\n\nHTTP 422 -> Invalid input message + details\n\nOther HTTP errors -> API error message\n\nBackend URL set by API_URL:\nlocal: http://localhost:8000\ncloud: https://your-api.onrender.com",
+             "API unreachable -> friendly error message\n\nHTTP 422 -> Invalid input message + details\n\nOther HTTP errors -> API error message\n\nBackend URL set by API_URL:\nlocal: http://localhost:8000\ncloud: " + display(details["api_base_url"]),
              fill=PALE_TEAL, border=RGBColor(167, 222, 213), body_size=14.5)
     add_text(slide, 0.65, 6.55, 12.0, 0.4,
              "Run: streamlit run app/ui.py    |    Default URL: http://localhost:8501",
@@ -1007,8 +1007,8 @@ docker run --rm -p 8000:8000 churn-api
 docker build -f Dockerfile.ui -t churn-ui .
 docker run --rm -p 8501:8501 -e API_URL=http://host.docker.internal:8000 churn-ui
 
-NOTE: The ready .venv and model/*.pkl files were created with Python 3.12.10
-and scikit-learn 1.10.0. Docker uses the same pinned versions.
+NOTE: model/*.pkl files were created with Python 3.12.10 and
+scikit-learn 1.10.0. Docker uses the same pinned versions.
 """
     (folder / "04_Submission_Checklist.txt").write_text(checklist, encoding="utf-8")
 

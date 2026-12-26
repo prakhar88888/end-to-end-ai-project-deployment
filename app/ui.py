@@ -25,12 +25,12 @@ st.caption("Capstone demo. The model is trained on synthetic data for learning o
 
 with st.form("predict-form"):
     tenure = st.number_input(
-        "Tenure (months)", min_value=0, max_value=120, value=12, step=1,
-        help="How long the customer has been with the company.",
+        "Tenure (months)", value=12, step=1,
+        help="How long the customer has been with the company (0 to 120).",
     )
     charges = st.number_input(
-        "Monthly charges (USD)", min_value=0.0, max_value=500.0, value=70.0, step=1.0,
-        help="Current monthly bill in US dollars.",
+        "Monthly charges (USD)", value=70.0, step=1.0,
+        help="Current monthly bill in US dollars (0 to 500).",
     )
     submitted = st.form_submit_button("Predict churn risk")
 

@@ -23,7 +23,8 @@ model, and returns a churn probability.
 │   └── metrics.json       Holdout metrics on synthetic data
 ├── scripts/
 │   ├── train_model.py     Trains and serializes model + preprocessor
-│   └── baseline.py        Offline inference and invalid-input checks
+│   ├── baseline.py        Offline inference and invalid-input checks
+│   └── build_submission.py  Builds the PDF, PPT and submission ZIP
 ├── tests/test_api.py      API tests with FastAPI TestClient
 ├── data/example_requests.csv
 ├── .github/workflows/ci.yml
@@ -32,11 +33,12 @@ model, and returns a churn probability.
 ├── requirements-api.txt   API dependencies
 ├── requirements.txt       All app dependencies
 ├── requirements-dev.txt   App + test dependencies
+├── requirements-submission.txt  PDF and PPT builders
 ├── DATA_DICTIONARY.md
 └── README.md
 ```
 
-## Model provenance (read before submitting)
+## Model provenance
 
 - No real customer dataset was supplied. `scripts/train_model.py` generates a
   **synthetic** dataset from hand-authored logistic coefficients, then trains a
@@ -46,11 +48,10 @@ model, and returns a churn probability.
 - Holdout metrics on synthetic data: accuracy 0.851, ROC AUC 0.918, log loss
   0.3574 (1000 test rows). These numbers show that the pipeline works. They are
   **not** real churn performance and must not be presented as such.
-- If you must use your own model from an earlier project (Churn Predictor with
-  more features, Plant Disease Classifier, or Twitter Sentiment Analyzer),
-  replace `scripts/train_model.py` and the load/predict logic in
-  `app/inference.py`, and update `app/schemas.py` and `app/ui.py` for the new
-  input fields. Keep the saved preprocessor together with the model.
+- To use a different model, replace `scripts/train_model.py` and the
+  load/predict logic in `app/inference.py`. Update `app/schemas.py` and
+  `app/ui.py` for the new input fields. Keep the saved preprocessor together
+  with the model.
 
 ## Input contract
 
@@ -90,10 +91,8 @@ source .venv/Scripts/activate
 pip install -r requirements-dev.txt
 ```
 
-Note: on this PC a ready `.venv` already exists, Python 3.12.10 is installed at
-`C:\Users\prakh\AppData\Local\Programs\Python\Python312\python.exe`, and the
-project was tested on Windows with scikit-learn 1.10.0. Docker uses the same
-Python 3.12 and pinned package versions.
+The model artifacts were created with Python 3.12.10 and scikit-learn 1.10.0.
+The Docker images use the same Python 3.12 and the pinned package versions.
 
 ### 2. Train and save the model (only if artifacts are missing or changed)
 
@@ -172,7 +171,10 @@ Then open http://localhost:8501. The API container uses port `$PORT` when set
 
 ## Deploy to Render (recommended, free plan)
 
-1. Push this folder to a new GitHub repository.
+These steps are already done for the live URLs above. Keep them for reference
+or to deploy a fresh copy.
+
+1. Push this folder to a GitHub repository.
 2. In Render: **New > Web Service**, connect the repository.
 3. API service settings:
    - Runtime: **Docker**
